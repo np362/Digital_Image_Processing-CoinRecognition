@@ -174,7 +174,7 @@ def draw_result(warped, coins):
 def main():
     global DEBUG
     ap = argparse.ArgumentParser()
-    ap.add_argument("image", nargs="?", default="IMG_2580.jpeg")
+    ap.add_argument("image", nargs="?", default="IMG_2581.jpeg")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args()
     DEBUG = args.debug
@@ -197,8 +197,11 @@ def main():
     if any(c["name"] is None for c in coins):
         print("Achtung: nicht zuordenbare Objekte (rot markiert)")
 
-    cv2.imwrite("ergebnis.png", draw_result(warped, coins))
-    print("Ergebnisbild: ergebnis.png")
+    filename = os.path.splitext(os.path.basename(args.image))[0]
+    output_path = f"ergebnis_{filename}.png"
+
+    cv2.imwrite(output_path, draw_result(warped, coins))
+    print(f"Ergebnisbild: {output_path}")
 
 
 if __name__ == "__main__":

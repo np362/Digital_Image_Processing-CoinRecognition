@@ -174,7 +174,7 @@ def draw_result(warped, coins):
 def main():
     global DEBUG
     ap = argparse.ArgumentParser()
-    ap.add_argument("image")
+    ap.add_argument("image", nargs="?", default="IMG_2580.jpeg")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args()
     DEBUG = args.debug

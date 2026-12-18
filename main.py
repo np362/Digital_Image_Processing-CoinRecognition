@@ -10,17 +10,18 @@ import numpy as np
 PAPER_W_MM, PAPER_H_MM = 297.0, 210.0   # A4 quer (lange Seite = Breite)
 PX_PER_MM = 10                          # Maßstab der entzerrten Draufsicht
 BORDER_MM = 3                           # Papierrand wegschneiden (Kantenartefakte)
-TOLERANCE_MM = 0.5                      # max. Abweichung zum Sollwert
 
-# Sollwerte in mm, Wert in Cent (50 ct ist laut Aufgabe ausgeschlossen)
+# Pro Münze: (Soll-Durchmesser in mm, Wert in Cent, Toleranz in mm)
+# Toleranz = max. erlaubte Abweichung des Messwerts vom Sollwert
+# (50 ct ist laut Aufgabe ausgeschlossen)
 COINS = {
-    "1 ct":  (16.25, 1),
-    "2 ct":  (18.75, 2),
-    "10 ct": (19.75, 10),
-    "5 ct":  (21.25, 5),
-    "20 ct": (22.25, 20),
-    "1 €":   (23.25, 100),
-    "2 €":   (25.75, 200),
+    "1 ct":  (16.25,   1, 0.5),
+    "2 ct":  (18.75,   2, 0.5),
+    "10 ct": (19.75,  10, 0.5),
+    "5 ct":  (21.25,   5, 0.5),
+    "20 ct": (22.25,  20, 0.5),
+    "1 €":   (23.25, 100, 0.65),
+    "2 €":   (25.75, 200, 0.5),
 }
 
 DEBUG_DIR = "debug"
@@ -137,8 +138,10 @@ def segment_coins(warped):
 # Schritt 6 + 7: Messen und Klassifizieren
 # ---------------------------------------------------------------------------
 def classify(d_mm):
-    name, (d_ref, value) = min(COINS.items(), key=lambda kv: abs(kv[1][0] - d_mm))
-    if abs(d_ref - d_mm) > TOLERANCE_MM:
+    # nächstliegenden Sollwert suchen
+    name, (d_ref, value, tol) = min(COINS.items(), key=lambda kv: abs(kv[1][0] - d_mm))
+    # nur akzeptieren, wenn innerhalb der Toleranz DIESER Münze
+    if abs(d_ref - d_mm) > tol:
         return None, 0
     return name, value
 

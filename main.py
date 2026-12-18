@@ -30,7 +30,7 @@ DEBUG = False
 def save_debug(name, img):
     if DEBUG:
         os.makedirs(DEBUG_DIR, exist_ok=True)
-        cv2.imwrite(os.path.join(DEBUG_DIR, name), img)
+        cv2.imwrite(os.path.join(DEBUG_DIR, name), img)#
 
 
 # ---------------------------------------------------------------------------

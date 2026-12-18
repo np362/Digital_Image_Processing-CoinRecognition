@@ -16,11 +16,11 @@ BORDER_MM = 3                           # Papierrand wegschneiden (Kantenartefak
 # (50 ct ist laut Aufgabe ausgeschlossen)
 COINS = {
     "1 ct":  (16.25,   1, 0.5),
-    "2 ct":  (18.75,   2, 0.5),
-    "10 ct": (19.75,  10, 0.5),
-    "5 ct":  (21.25,   5, 0.5),
-    "20 ct": (22.25,  20, 0.5),
-    "1 €":   (23.25, 100, 0.65),
+    "2 ct":  (18.0,   2, 0.5),
+    "5 ct": (18.65,  5, 0.5),
+    "10 ct":  (19.4,   10, 0.5),
+    "20 ct": (21.0,  20, 0.6),
+    "1 €":   (22.75, 100, 0.65),
     "2 €":   (25.75, 200, 0.5),
 }
 
@@ -177,7 +177,7 @@ def draw_result(warped, coins):
 def main():
     global DEBUG
     ap = argparse.ArgumentParser()
-    ap.add_argument("image", nargs="?", default="IMG_2594.jpeg")
+    ap.add_argument("image", nargs="?", default="IMG_2592.jpeg")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args()
     DEBUG = args.debug

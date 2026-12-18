@@ -177,7 +177,7 @@ def draw_result(warped, coins):
 def main():
     global DEBUG
     ap = argparse.ArgumentParser()
-    ap.add_argument("image", nargs="?", default="IMG_2593.jpeg")
+    ap.add_argument("image", nargs="?", default="IMG_2594.jpeg")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args()
     DEBUG = args.debug
@@ -200,11 +200,23 @@ def main():
     if any(c["name"] is None for c in coins):
         print("Achtung: nicht zuordenbare Objekte (rot markiert)")
 
+    # Ergebnisbild im Verzeichnis von main.py speichern
     filename = os.path.splitext(os.path.basename(args.image))[0]
-    output_path = f"ergebnis_{filename}.png"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    output_path = os.path.join(script_dir, f"ergebnis_{filename}.png")
 
-    cv2.imwrite(output_path, draw_result(warped, coins))
-    print(f"Ergebnisbild: {output_path}")
+    # Neues Ergebnisbild erzeugen
+    result = draw_result(warped, coins)
+
+    # Vorhandenes Ergebnisbild löschen
+    if os.path.exists(output_path):
+        os.remove(output_path)
+
+    # Ergebnisbild neu speichern und Speichervorgang überprüfen
+    if not cv2.imwrite(output_path, result):
+        raise RuntimeError(f"Speichern fehlgeschlagen: {output_path}")
+
+    print(f"Ergebnisbild erfolgreich gespeichert: {output_path}")
 
 
 if __name__ == "__main__":
